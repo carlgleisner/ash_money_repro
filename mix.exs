@@ -32,13 +32,15 @@ defmodule AshMoneyRepro.MixProject do
       {:ash_postgres, "~> 2.0"},
       {:ash, "~> 3.0"},
       {:igniter, "~> 0.6", only: [:dev, :test]}
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
     ]
   end
 
   defp aliases() do
-    [test: ["ash.setup --quiet", "test"], setup: "ash.setup"]
+    [
+      test: ["ash.setup --quiet", "test"],
+      setup: ["ash.setup", "run priv/repo/seeds.exs"],
+      reset: ["ash_postgres.drop", "setup"]
+    ]
   end
 
   defp elixirc_paths(:test),
