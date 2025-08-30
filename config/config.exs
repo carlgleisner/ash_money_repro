@@ -1,7 +1,7 @@
 import Config
 
 config :ex_cldr, default_backend: AshMoneyRepro.Cldr
-config :ash_money_repro, ecto_repos: [AshMoneyRepro.Repo]
+config :ash_money_repro, ecto_repos: [AshMoneyRepro.Repo], ash_domains: [AshMoneyRepro.Accounting]
 
 config :ash,
   allow_forbidden_field_for_relationships_by_default?: true,
